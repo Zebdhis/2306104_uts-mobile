@@ -22,7 +22,7 @@ class DetailPage extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.grey[300],
                 image: DecorationImage(
-                  image: NetworkImage(questData["image"]),
+                  image: AssetImage(questData["image"]),
                   fit: BoxFit.cover,
                 )
               ),
@@ -31,28 +31,47 @@ class DetailPage extends StatelessWidget {
             Container(
               padding: EdgeInsets.all(12),
               color: Colors.grey[300],
-              child: Text(
-                questData["title"],
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    questData["title"],
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
+                  Text(
+                    "Rank: ${questData["rank"]}",
+                    style: TextStyle(
+                      fontSize: 18, 
+                      color: const Color.fromARGB(255, 99, 13, 13),
+                      fontWeight: FontWeight.bold
+                    ),
+                  ),
+                ],
               ),
             ),
             SizedBox(height: 16),
             Expanded(
               child: Container(
-                padding: EdgeInsets.all(16),
-                color: Colors.grey[300],
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text("Desc", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                    SizedBox(height: 8),
-                    Text(questData["desc"], style: TextStyle(fontSize: 16)),
-                    Spacer(),
-                    Text("Reward", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                    SizedBox(height: 8),
-                    Text(questData["reward"], style: TextStyle(fontSize: 16)),
-                  ],
+                padding: const EdgeInsets.all(16),
+                color: Colors.grey[200], 
+                
+                child: SingleChildScrollView( 
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text("Desc", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 8),
+                      Text(questData["desc"], style: const TextStyle(fontSize: 16)),
+                      
+                      const SizedBox(height: 24), 
+                      
+                      const Text("Reward", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 8),
+                      Text(questData["reward"], style: const TextStyle(fontSize: 16)),
+                    ],
+                  ),
                 ),
+                
               ),
             ),
             SizedBox(height: 16),
