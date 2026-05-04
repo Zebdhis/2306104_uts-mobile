@@ -1,28 +1,31 @@
 import 'package:flutter/material.dart';
 
 class QuestWidget extends StatelessWidget {
-  // Variabel untuk menerima data dari luar
-  final String title;
+  final String quest;
   final String reward;
+  final IconData icon;
+  final Color backgroundColor;
+  final VoidCallback onTap; // Tambahan untuk memproses klik
 
   const QuestWidget({
     super.key,
-    required this.title,
+    required this.quest,
     required this.reward,
-  });
+    required this.icon,
+    required this.backgroundColor,
+    required this.onTap, // Tambahan di konstruktor
+    });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {
-        // Aksi ketika quest ditekan
-      },
+      onTap: onTap, // Menjalankan onTap saat diklik
       child: Ink(
-        padding: const EdgeInsets.all(12),
+        padding: .all(12),
         decoration: BoxDecoration(
           color: Colors.grey.withAlpha(14),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: Colors.black.withAlpha(20)),
+          border: .all(color: Colors.black.withAlpha(14)),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withAlpha(10),
@@ -37,29 +40,25 @@ class QuestWidget extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: Colors.purpleAccent.withAlpha(12),
-                borderRadius: BorderRadius.circular(12)
+                color: Colors.blueAccent.withAlpha(12),
+                borderRadius: BorderRadius.circular(12),
               ),
-              child: const Icon(Icons.task_alt, color: Colors.purpleAccent,),
+              child: Icon(icon, color: backgroundColor,),
             ),
-            const SizedBox(width: 12),
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child:Column(
+                crossAxisAlignment: .start,
                 children: [
-                  // Menampilkan judul dari variabel
-                  Text(title),
-                  const SizedBox(height: 2,),
-                  // Menampilkan reward dari variabel
-                  Text(
-                    reward,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold
-                    ),
-                  ),
+                  Text(quest, 
+                  style: TextStyle(
+                    fontWeight: .bold,
+
+                  ),),
+                  SizedBox(height: 4,),
+                  Text(reward)
                 ],
+              ) 
               )
-            )
           ],
         ),
       ),

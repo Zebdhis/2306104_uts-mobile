@@ -12,31 +12,35 @@ class ChipWidget extends StatelessWidget {
     required this.label,
     required this.value,
     required this.backgroundColor,
-    required this.borderColor,
+    required this.borderColor
     });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12,vertical: 20),
+      padding: EdgeInsets.symmetric(
+        horizontal: 5,
+        vertical: 2
+      ),
       decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
         color: backgroundColor.withAlpha(30),
-        borderRadius: .circular(14),
-        border: Border.all(color: borderColor)
+        border: Border.all(
+          color: borderColor
+        )
       ),
       child: Row(
         children: [
           Icon(
-            icon,
-            color: backgroundColor,
-            size: 18,
+           icon,
+           color: backgroundColor,
+           size: 18,
           ),
-          SizedBox(width: 8,),
+          SizedBox(width: 2,),
           Text(label),
-          Text(value.toString(),
-          style: TextStyle(
-            fontWeight: .bold
-          ),)
+          Text(value.toString(), style: TextStyle(
+            fontWeight: .bold,
+          ),),
         ],
       ),
     );
